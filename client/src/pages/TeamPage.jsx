@@ -664,8 +664,8 @@ export default function TeamPage() {
           .tp-add-btn:hover{background:transparent;color:#39ff14;box-shadow:inset 0 0 0 2px #39ff14;}
           .tp-oos-badge{position:absolute;top:10px;left:10px;background:#c0392b;color:#fff;font-size:11px;font-weight:900;letter-spacing:2px;padding:3px 8px;z-index:2;border-radius:2px;}
           .tp-skeleton{background:linear-gradient(90deg,#0f0f0f 25%,#161616 50%,#0f0f0f 75%);background-size:200% 100%;animation:shimmer 1.4s infinite;}
-          .tp-modal-bg{position:fixed;inset:0;z-index:1000000;display:flex;align-items:center;justify-content:center;padding:16px;overscroll-behavior:contain;touch-action:none;}
-          .tp-modal-dim{position:absolute;inset:0;background:rgba(0,0,0,0.92);backdrop-filter:blur(8px);cursor:pointer;border:none;width:100%;height:100%;touch-action:none;}
+          .tp-modal-bg{position:fixed;inset:0;z-index:1000000;display:flex;align-items:center;justify-content:center;padding:16px;overscroll-behavior:contain;}
+          .tp-modal-dim{position:absolute;inset:0;background:rgba(0,0,0,0.92);backdrop-filter:blur(8px);cursor:pointer;border:none;width:100%;height:100%;}
           .tp-modal{background:#0a0a0a;color:#ffffff;font-family:'Barlow Condensed',sans-serif;border:1px solid #1e1e1e;width:100%;max-width:480px;max-height:calc(100vh - 32px);overflow-y:auto;-webkit-overflow-scrolling:touch;border-radius:2px;position:relative;z-index:1;animation:fadeUp 0.3s cubic-bezier(0.23,1,0.32,1);box-shadow:0 0 80px rgba(57,255,20,0.06),0 40px 80px rgba(0,0,0,0.9);}
           .tp-modal-img-wrap{position:relative;width:100%;height:360px;background:#0d0d0d;overflow:hidden;}
           .tp-modal-back-btn{position:absolute;top:10px;left:10px;z-index:100;background:rgba(0,0,0,0.85);border:1px solid #39ff14;color:#39ff14;padding:4px 10px;border-radius:3px;font-size:11px;font-weight:900;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;box-shadow:0 0 8px rgba(57,255,20,0.3);backdrop-filter:blur(4px);transition:transform 0.15s, background 0.15s;}
@@ -930,9 +930,27 @@ export default function TeamPage() {
 
       {/* SIZE PICKER & DETAILS MODAL */}
       {selectedJersey && (
-        <div className="tp-modal-bg">
-          <button type="button" className="tp-modal-dim" onClick={closeJerseyModal} aria-label="Close" />
-          <div className="tp-modal" style={{ position: "relative" }}>
+        <div 
+          className="tp-modal-bg"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) closeJerseyModal();
+          }}
+        >
+          <button 
+            type="button" 
+            className="tp-modal-dim" 
+            onClick={closeJerseyModal} 
+            aria-label="Close"
+            onTouchEnd={(e) => {
+              e.preventDefault();
+              closeJerseyModal();
+            }}
+          />
+          <div 
+            className="tp-modal" 
+            style={{ position: "relative" }}
+            onClick={(e) => e.stopPropagation()}
+          >
             {/* Top Left Compact Back Button */}
             <button
               type="button"

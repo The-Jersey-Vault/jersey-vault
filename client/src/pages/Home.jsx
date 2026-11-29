@@ -1988,8 +1988,8 @@ letter-spacing: 4px !important;
   /* ══════════════════════════════════════
      MODAL
   ══════════════════════════════════════ */
-  .modal-bg { position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; padding:16px; overscroll-behavior:contain; touch-action:none; }
-  .modal-bg-dismiss { position:absolute; inset:0; background:rgba(0,0,0,0.92); backdrop-filter:blur(8px); border:none; padding:0; cursor:pointer; width:100%; height:100%; touch-action:none; }
+  .modal-bg { position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; padding:16px; overscroll-behavior:contain; }
+  .modal-bg-dismiss { position:absolute; inset:0; background:rgba(0,0,0,0.92); backdrop-filter:blur(8px); border:none; padding:0; cursor:pointer; width:100%; height:100%; }
   .cart-backdrop { position:absolute; inset:0; background:rgba(0,0,0,0.8); border:none; padding:0; cursor:pointer; }
   .modal { background:#0a0a0a; border:1px solid #1e1e1e; width:100%; max-width:480px; overflow:hidden; animation:fadeUp 0.3s cubic-bezier(0.23,1,0.32,1); max-height:calc(100vh - 32px); overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; box-shadow:0 0 80px rgba(57,255,20,0.06), 0 40px 80px rgba(0,0,0,0.9); border-radius:2px; position:relative; z-index:1; }
   .modal-img-wrap { position:relative; width:100%; height:360px; background:#0d0d0d; overflow:hidden; }
@@ -4363,11 +4363,29 @@ letter-spacing: 4px !important;
 
         {/* SIZE PICKER MODAL OR STANDALONE PRODUCT RENDER */}
         {selectedJersey && (
-          <div className={isStandaloneProductPage ? "standalone-product" : "modal-bg"}>
+          <div 
+            className={isStandaloneProductPage ? "standalone-product" : "modal-bg"}
+            onClick={!isStandaloneProductPage ? (e) => {
+              if (e.target === e.currentTarget) closeQuickView();
+            } : undefined}
+          >
             {!isStandaloneProductPage && (
-              <button type="button" className="modal-bg-dismiss" aria-label="Close size picker" onClick={closeQuickView} />
+              <button 
+                type="button" 
+                className="modal-bg-dismiss" 
+                aria-label="Close size picker" 
+                onClick={closeQuickView}
+                onTouchEnd={(e) => {
+                  e.preventDefault();
+                  closeQuickView();
+                }}
+              />
             )}
-            <div className={isStandaloneProductPage ? "standalone-modal-container" : "modal"} style={{ position: "relative" }}>
+            <div 
+              className={isStandaloneProductPage ? "standalone-modal-container" : "modal"} 
+              style={{ position: "relative" }}
+              onClick={(e) => e.stopPropagation()}
+            >
               {/* Top Left Compact Back Button */}
               {!isStandaloneProductPage && (
                 <button
