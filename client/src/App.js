@@ -18,6 +18,7 @@ import Reviews from "./pages/Reviews";
 import SupportChat from "./components/SupportChat";
 import CookieConsentBanner from "./components/CookieConsentBanner";
 import ScrollProgressBar from "./components/ScrollProgressBar";
+import ScrollToTop from "./components/ScrollToTop";
 import BackToTop from "./components/BackToTop";
 import FloatingContactButton from "./components/FloatingContactButton";
 import useUtmTracking from "./hooks/useUtmTracking";
@@ -219,6 +220,7 @@ function AppContent() {
 
   return (
     <>
+      <ScrollToTop />
       <ScrollProgressBar />
       <a
         href="#main-content"
