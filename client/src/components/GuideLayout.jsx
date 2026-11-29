@@ -43,8 +43,14 @@ export default function GuideLayout({
     "headline": title,
     "description": metaDescription,
     "author": {
-      "@type": "Organization",
-      "name": author
+      "@type": "Person",
+      "name": author,
+      "jobTitle": "Football Kit Specialist & Senior Curator",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "The Jersey Vault",
+        "url": "https://www.thejerseyvault.in/"
+      }
     },
     "publisher": {
       "@type": "Organization",
@@ -118,6 +124,22 @@ export default function GuideLayout({
 
           <div className="guide-content" style={{ fontFamily: "'Barlow', sans-serif", lineHeight: 1.8, fontSize: "16px" }}>
             {children}
+          </div>
+
+          {/* AUTHOR BIO & EXPERTISE */}
+          <div style={{ marginTop: "48px", padding: "24px", background: "#0e0e0e", border: "1px solid #1f1f1f", borderRadius: "8px", display: "flex", gap: "20px", alignItems: "flex-start", flexWrap: "wrap" }}>
+            <div style={{ width: "56px", height: "56px", borderRadius: "50%", background: "#1a1a1a", border: "2px solid #39ff14", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "24px", flexShrink: 0 }}>
+              👕
+            </div>
+            <div style={{ flex: "1 1 260px" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap", marginBottom: "6px" }}>
+                <span style={{ color: "#fff", fontWeight: 800, fontSize: "16px" }}>Written by {author}</span>
+                <span style={{ background: "#39ff1420", color: "#39ff14", fontSize: "11px", fontWeight: 700, padding: "2px 8px", borderRadius: "4px" }}>VERIFIED EXPERT</span>
+              </div>
+              <p style={{ color: "#aaa", fontSize: "14px", lineHeight: 1.6, margin: 0 }}>
+                Curator &amp; football kit authenticator at The Jersey Vault. Specializes in verifying match-issue fabric technologies, heat-applied badges, player vs. fan specifications, and retro kit histories across major European leagues and international tournaments.
+              </p>
+            </div>
           </div>
 
           <footer style={{ marginTop: "60px", paddingTop: "40px", borderTop: "1px solid #222" }}>
