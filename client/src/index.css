@@ -51,3 +51,62 @@ input, textarea, select {
   -webkit-appearance: none;
   -webkit-border-radius: 0;
 }
+
+/* ════════════════════ PRINT STYLESHEET ════════════════════ */
+@media print {
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 12pt !important;
+  }
+
+  /* Hide navigational and floating UI */
+  header,
+  footer,
+  nav,
+  .nb-nav,
+  .mobile-menu,
+  .hamburger,
+  .chat-widget,
+  .cookie-banner,
+  .floating-contact,
+  button,
+  [role="region"][aria-label="Cookie consent banner"],
+  #jv-support-chat,
+  .back-to-top,
+  .tp-cart-panel,
+  .cart-panel {
+    display: none !important;
+  }
+
+  main,
+  #main-content,
+  #root {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+  }
+
+  a {
+    color: #000 !important;
+    text-decoration: underline !important;
+  }
+
+  /* Show link destinations where helpful */
+  a[href^="http"]:after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    color: #555;
+  }
+
+  img {
+    max-width: 100% !important;
+    page-break-inside: avoid;
+  }
+
+  h1, h2, h3, h4 {
+    page-break-after: avoid;
+    color: #000 !important;
+  }
+}

@@ -17,6 +17,10 @@ import TeamPage from "./pages/TeamPage";
 import Reviews from "./pages/Reviews";
 import SupportChat from "./components/SupportChat";
 import CookieConsentBanner from "./components/CookieConsentBanner";
+import ScrollProgressBar from "./components/ScrollProgressBar";
+import BackToTop from "./components/BackToTop";
+import FloatingContactButton from "./components/FloatingContactButton";
+import useUtmTracking from "./hooks/useUtmTracking";
 import Collection from "./pages/Collection";
 import ProductPage from "./pages/ProductPage";
 import NotFoundPage from "./pages/NotFoundPage";
@@ -204,6 +208,7 @@ if (typeof window !== "undefined" && !window.clarityInitialized) {
 
 function AppContent() {
   const location = useLocation();
+  useUtmTracking();
 
   // Global admin order notification listener
   useAdminOrderNotifications();
@@ -214,6 +219,7 @@ function AppContent() {
 
   return (
     <>
+      <ScrollProgressBar />
       <a
         href="#main-content"
         style={{
@@ -385,6 +391,8 @@ function AppContent() {
         </Suspense>
       </ErrorBoundary>
       <SupportChat />
+      <FloatingContactButton />
+      <BackToTop />
       <CookieConsentBanner />
     </>
   );
