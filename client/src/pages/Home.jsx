@@ -4335,13 +4335,26 @@ letter-spacing: 4px !important;
         </main>
         {/* FOOTER */}
         <footer style={{ background: "#040404", borderTop: "1px solid #111", padding: "40px 24px", textAlign: "center" }}>
-          <div style={{ fontWeight: 900, fontSize: 26, letterSpacing: 5, marginBottom: 8, fontFamily: "'Bebas Neue',sans-serif" }}>JERSEY<span style={{ color: "#39ff14" }}>VAULT</span></div>
+          <Link to="/" style={{ textDecoration: "none", display: "inline-block" }}>
+            <div style={{ fontWeight: 900, fontSize: 26, letterSpacing: 5, marginBottom: 8, fontFamily: "'Bebas Neue',sans-serif", color: "#fff" }}>
+              JERSEY<span style={{ color: "#39ff14" }}>VAULT</span>
+            </div>
+          </Link>
           <p style={{ color: "#888", fontSize: 13, fontFamily: "'Barlow',sans-serif", maxWidth: 600, margin: "0 auto 16px", lineHeight: 1.5 }}>
             The Jersey Vault is your ultimate destination to buy premium football &amp; sports jerseys in India. From fan versions to elite player issue kits, find top gear for clubs like Real Madrid, Barcelona, Manchester United, Arsenal, and international giants like Argentina and Brazil. Enjoy detailed embroidery, reliable quality, and Cash on Delivery across the nation.
           </p>
+          <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 16, margin: "14px 0 16px", flexWrap: "wrap", fontSize: 13, fontFamily: "'Barlow', sans-serif" }}>
+            <a href="tel:+917029786817" style={{ color: "#aaa", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 6, transition: "color 0.2s" }} onMouseEnter={e => e.currentTarget.style.color = "#39ff14"} onMouseLeave={e => e.currentTarget.style.color = "#aaa"}>
+              <span>📞</span> +91 70297 86817
+            </a>
+            <span style={{ color: "#333" }}>•</span>
+            <a href="mailto:support@thejerseyvault.in" style={{ color: "#aaa", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 6, transition: "color 0.2s" }} onMouseEnter={e => e.currentTarget.style.color = "#39ff14"} onMouseLeave={e => e.currentTarget.style.color = "#aaa"}>
+              <span>✉️</span> support@thejerseyvault.in
+            </a>
+          </div>
           <p style={{ color: "#a3a3a3", fontSize: 12, letterSpacing: 3 }}>© 2026 JERSEYVAULT. ALL RIGHTS RESERVED.</p>
           <div style={{ display: "flex", justifyContent: "center", gap: 24, marginTop: 16, flexWrap: "wrap" }}>
-            {[["PRIVACY", "/privacy"], ["TERMS", "/terms"], ["CONTACT", "/contact"], ["FAQ", "/faq"]].map(([l, h]) => (
+            {[["PRIVACY", "/privacy"], ["TERMS", "/terms"], ["CONTACT", "/contact"], ["FAQ", "/faq"], ["GUIDES", "/pages/guides"]].map(([l, h]) => (
               <Link key={l} to={h} style={{ color: "#a3a3a3", fontSize: 12, letterSpacing: 3, cursor: "pointer", transition: "color 0.2s", textDecoration: "none" }}
                 onMouseEnter={e => e.target.style.color = "#39ff14"} onMouseLeave={e => e.target.style.color = "#a3a3a3"}>{l}</Link>
             ))}

@@ -270,6 +270,7 @@ function AppContent() {
             <Route path="/pages/guides" element={<GuideIndex />} />
             <Route path="/pages/size-guide" element={<SizeGuide />} />
             <Route path="/pages/player-version-vs-fan-version" element={<PlayerVsFan />} />
+            <Route path="/pages/player-vs-fan" element={<PlayerVsFan />} />
             <Route path="/pages/buying-guide" element={<BuyingGuide />} />
             <Route path="/pages/care-guide" element={<CareGuide />} />
             <Route path="/pages/materials-guide" element={<MaterialsGuide />} />

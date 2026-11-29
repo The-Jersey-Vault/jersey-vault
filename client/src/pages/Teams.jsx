@@ -1002,12 +1002,23 @@ export default function Teams() {
 
         {/* ════════════════════ FOOTER ════════════════════ */}
         <footer style={{ background:"#040404", borderTop:"1px solid #111", padding:"40px 24px", textAlign:"center" }}>
-          <div style={{ fontWeight:900, fontSize:26, letterSpacing:5, marginBottom:8, fontFamily:"'Bebas Neue',sans-serif" }}>
-            JERSEY<span style={{ color:"#39ff14" }}>VAULT</span>
+          <Link to="/" style={{ textDecoration:"none", display:"inline-block" }}>
+            <div style={{ fontWeight:900, fontSize:26, letterSpacing:5, marginBottom:8, fontFamily:"'Bebas Neue',sans-serif", color:"#fff" }}>
+              JERSEY<span style={{ color:"#39ff14" }}>VAULT</span>
+            </div>
+          </Link>
+          <div style={{ display:"flex", justifyContent:"center", alignItems:"center", gap:16, margin:"10px 0 14px", flexWrap:"wrap", fontSize:13, fontFamily:"'Barlow', sans-serif" }}>
+            <a href="tel:+917029786817" style={{ color:"#888", textDecoration:"none", display:"inline-flex", alignItems:"center", gap:6, transition:"color 0.2s" }} onMouseEnter={e => e.currentTarget.style.color="#39ff14"} onMouseLeave={e => e.currentTarget.style.color="#888"}>
+              <span>📞</span> +91 70297 86817
+            </a>
+            <span style={{ color:"#333" }}>•</span>
+            <a href="mailto:support@thejerseyvault.in" style={{ color:"#888", textDecoration:"none", display:"inline-flex", alignItems:"center", gap:6, transition:"color 0.2s" }} onMouseEnter={e => e.currentTarget.style.color="#39ff14"} onMouseLeave={e => e.currentTarget.style.color="#888"}>
+              <span>✉️</span> support@thejerseyvault.in
+            </a>
           </div>
-          <p className="t-footer-copy">© 2026 JERSEYVAULT. ALL RIGHTS RESERVED.</p>
+          <p className="t-footer-copy">© {new Date().getFullYear()} JERSEYVAULT. ALL RIGHTS RESERVED.</p>
           <div style={{ display:"flex", justifyContent:"center", gap:24, marginTop:16, flexWrap:"wrap" }}>
-            {[["PRIVACY","/privacy"],["TERMS","/terms"],["CONTACT","/contact"],["FAQ","/faq"]].map(([l, h]) => (
+            {[["PRIVACY","/privacy"],["TERMS","/terms"],["CONTACT","/contact"],["FAQ","/faq"],["GUIDES","/pages/guides"]].map(([l, h]) => (
               <Link key={l} to={h} className="t-footer-link"
                 onMouseEnter={e => e.target.style.color="#39ff14"}
                 onMouseLeave={e => e.target.style.color="#333"}>{l}</Link>
