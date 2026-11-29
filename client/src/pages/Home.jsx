@@ -16,7 +16,9 @@ import { useGlobalData } from "../context/GlobalDataContext";
 import { supabase } from '../supabase';
 import { express } from '../express';
 import ReactGA from "react-ga4";
-import heroBg from "../assets/hero-bg.jpeg";
+import heroBg from "../assets/hero-bg.webp";
+import heroBgMobile from "../assets/hero-bg-mobile.webp";
+import heroBgFallback from "../assets/hero-bg.jpeg";
 import barcaSlideImg from "../assets/hero/barcelona-wide.jpg";
 import realMadridSlideImg from "../assets/hero/realmadrid-wide.jpg";
 import manUtdSlideImg from "../assets/hero/manutd-wide.jpg";
@@ -3169,22 +3171,24 @@ letter-spacing: 4px !important;
             />
           </div>
           <div className="wc26-video-wrap" onClick={() => { setActiveFilter("26/27 KITS"); setTimeout(() => { document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth' }); }, 100); }} style={{ cursor: 'pointer' }} title="26/27 Kits">
-            <video
-              ref={(el) => {
-                if (el) {
-                  el.muted = true;
-                  el.defaultMuted = true;
-                  const p = el.play();
-                  if (p !== undefined) p.catch(() => {});
-                }
-              }}
-              src={laliga26Video}
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="auto"
-            />
+            {!isMobile && (
+              <video
+                ref={(el) => {
+                  if (el) {
+                    el.muted = true;
+                    el.defaultMuted = true;
+                    const p = el.play();
+                    if (p !== undefined) p.catch(() => {});
+                  }
+                }}
+                src={laliga26Video}
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="metadata"
+              />
+            )}
           </div>
           <div className="nav-right">
             {/* SEARCH ICON */}
@@ -3565,15 +3569,26 @@ letter-spacing: 4px !important;
                 {/* Slide 1: Legend with Overlay & Hero Buttons */}
                 {slide.isFirstSlide ? (
                   <>
-                    <div
-                      className="hero-slide-bg"
-                      style={{
-                        backgroundImage: `url(${slide.image})`,
-                        backgroundSize: "cover",
-                        backgroundRepeat: "no-repeat",
-                        backgroundPosition: "center center",
-                      }}
-                    />
+                    <picture>
+                      <source media="(max-width: 768px)" srcSet={heroBgMobile} type="image/webp" />
+                      <source srcSet={heroBg} type="image/webp" />
+                      <img
+                        src={heroBgFallback}
+                        alt="Wear Your Legend Hero Background"
+                        className="hero-slide-bg"
+                        fetchpriority="high"
+                        decoding="sync"
+                        style={{
+                          position: "absolute",
+                          inset: 0,
+                          width: "100%",
+                          height: "100%",
+                          objectFit: "cover",
+                          objectPosition: "center center",
+                          zIndex: 0
+                        }}
+                      />
+                    </picture>
                     <div className="hero-overlay" />
                     <div className="hero-slide-content slide-1-content">
                       <p className="hero-eyebrow">INDIA'S PREMIUM VAULT</p>
