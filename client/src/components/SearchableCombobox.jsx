@@ -33,6 +33,7 @@ export default function SearchableCombobox({
   const containerRef = useRef(null);
   const inputRef = useRef(null);
   const listRef = useRef(null);
+  const skipNextFocusOpenRef = useRef(false);
 
   // Sync display query when value changes from outside
   useEffect(() => {
@@ -88,6 +89,7 @@ export default function SearchableCombobox({
     setIsOpen(false);
     setHighlightedIndex(-1);
     if (inputRef.current) {
+      skipNextFocusOpenRef.current = true;
       inputRef.current.focus();
     }
   };
@@ -99,6 +101,7 @@ export default function SearchableCombobox({
     setIsOpen(false);
     setHighlightedIndex(-1);
     if (inputRef.current) {
+      skipNextFocusOpenRef.current = true;
       inputRef.current.focus();
     }
   };
@@ -207,6 +210,10 @@ export default function SearchableCombobox({
           placeholder={disabled ? disabledPlaceholder : placeholder}
           value={query}
           onFocus={() => {
+            if (skipNextFocusOpenRef.current) {
+              skipNextFocusOpenRef.current = false;
+              return;
+            }
             if (!disabled) {
               setIsOpen(true);
             }

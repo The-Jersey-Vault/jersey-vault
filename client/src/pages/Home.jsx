@@ -413,7 +413,7 @@ function NavLinks({ user, isAdmin, handleLogout, scrollToShop, navigate, setMobi
       <Link to="/teams" className="nav-link" onClick={() => setMobileMenuOpen(false)}>TEAMS</Link>
       <Link to="/reviews" className="nav-link" onClick={() => setMobileMenuOpen(false)}>REVIEWS</Link>
       <Link to="/tracking" className="nav-link" onClick={() => setMobileMenuOpen(false)}>TRACK</Link>
-      <button type="button" className="nav-link" onClick={() => { ReactGA.event("view_cart", { currency: "INR" }); setCartOpen(true); setMobileMenuOpen(false); }}>CART</button>
+      <button type="button" className="nav-link" onClick={() => { setCartOpen((prev) => { if (!prev) ReactGA.event("view_cart", { currency: "INR" }); return !prev; }); setMobileMenuOpen(false); }}>CART</button>
       <Link to="/myorders" className="nav-link" onClick={() => setMobileMenuOpen(false)}>MY ORDERS</Link>
       {user ? (
         <button type="button" className="nav-link" onClick={handleLogout}>LOGOUT</button>
@@ -3224,7 +3224,7 @@ letter-spacing: 4px !important;
             <button type="button"
               aria-label="Open cart"
               className="icon-action-btn icon-cart-btn"
-              onClick={() => { ReactGA.event("view_cart", { currency: "INR" }); setCartOpen(true); }}
+              onClick={() => { setCartOpen((prev) => { if (!prev) ReactGA.event("view_cart", { currency: "INR" }); return !prev; }); }}
             >
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.0" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="9" cy="21" r="1" /><circle cx="20" cy="21" r="1" />
