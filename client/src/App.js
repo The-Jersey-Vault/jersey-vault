@@ -403,7 +403,11 @@ function AppContent() {
 
 function App() {
   if (process.env.REACT_APP_MAINTENANCE_MODE === "true") {
-    return <MaintenancePage />;
+    return (
+      <Router>
+        <MaintenancePage />
+      </Router>
+    );
   }
 
   return (
