@@ -49,7 +49,7 @@ async function fetchOrderDetails(supabaseClient: any, idOrTrackingId: string) {
     const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(cleanId);
     let query = supabaseClient
       .from('orders')
-      .select('id, tracking_id, status, created_at, customer_name, total, items');
+      .select('id, tracking_id, status, created_at, user_id, customer_email');
 
     if (isUuid) {
       query = query.or(`tracking_id.eq.${cleanId},id.eq.${cleanId}`);
@@ -158,8 +158,7 @@ function getLocalResponse(message: string, orderDetails: any, matchedJerseys: an
     const stepMap: Record<string, string> = { pending: '1/4', preparing: '2/4', shipped: '3/4', delivered: '4/4', cancelled: 'CANCELLED' };
     return `I found your order **${orderDetails.tracking_id || orderDetails.id}**:\n\n` +
            `📦 **Status:** ${statusText} (Step ${stepMap[orderStatus] || '?/4'})\n` +
-           `📅 **Ordered On:** ${new Date(orderDetails.created_at).toLocaleDateString()}\n\n` +
-           `**Items:**\n${itemsList || 'None'}${additionalInfo}\n\n` +
+           `📅 **Ordered On:** ${new Date(orderDetails.created_at).toLocaleDateString()}${additionalInfo}\n\n` +
            `Please note that standard delivery takes 5–8 business days. If you need any assistance, feel free to WhatsApp our team at **+91 70297 86817**!`;
   }
 

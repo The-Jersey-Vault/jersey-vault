@@ -77,3 +77,7 @@ storageState.json
 
 
 .unlighthouse
+
+# Local Security Review
+security-reports/
+security-review.bat

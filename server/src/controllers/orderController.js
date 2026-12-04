@@ -35,7 +35,7 @@ export const trackOrder = async (req, res) => {
     const trackId = req.params.trackingId.toUpperCase();
     const { data, error } = await supabase
       .from('orders')
-      .select('id, tracking_id, status, created_at, customer_name, total, items')
+      .select('id, tracking_id, status, created_at')
       .or(`tracking_id.eq.${trackId},id.eq.${trackId}`)
       .maybeSingle();
 

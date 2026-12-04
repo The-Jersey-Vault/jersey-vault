@@ -603,6 +603,13 @@ export default function TeamPage() {
         <title>{collectionData.title} | The Jersey Vault</title>
         <meta name="description" content={collectionData.desc} />
         <link rel="canonical" href={`https://www.thejerseyvault.in/teams/${slug}`} />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={`${collectionData.title} | The Jersey Vault`} />
+        <meta property="og:description" content={collectionData.desc} />
+        <meta property="og:url" content={`https://www.thejerseyvault.in/teams/${slug}`} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={`${collectionData.title} | The Jersey Vault`} />
+        <meta name="twitter:description" content={collectionData.desc} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           "@context":"https://schema.org","@type":"BreadcrumbList",
           "itemListElement":[
