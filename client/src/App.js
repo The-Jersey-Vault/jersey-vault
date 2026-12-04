@@ -25,6 +25,7 @@ import useUtmTracking from "./hooks/useUtmTracking";
 import Collection from "./pages/Collection";
 import ProductPage from "./pages/ProductPage";
 import NotFoundPage from "./pages/NotFoundPage";
+import MaintenancePage from "./pages/MaintenancePage";
 import { GlobalDataProvider } from "./context/GlobalDataContext";
 
 const GuideIndex = lazy(() => import("./pages/guides/GuideIndex"));
@@ -401,6 +402,10 @@ function AppContent() {
 }
 
 function App() {
+  if (process.env.REACT_APP_MAINTENANCE_MODE === "true") {
+    return <MaintenancePage />;
+  }
+
   return (
     <GlobalDataProvider>
       <Router>

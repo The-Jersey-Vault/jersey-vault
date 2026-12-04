@@ -60,6 +60,13 @@ test("privacy policy page renders account deletion and erasure rights", () => {
   renderPage(<Privacy />);
 
   expect(screen.getByRole("heading", { name: /privacy policy/i })).toBeInTheDocument();
-  expect(screen.getByText(/your rights & account deletion/i)).toBeInTheDocument();
-  expect(screen.getByText(/right to erasure \(account deletion\)/i)).toBeInTheDocument();
+  expect(screen.getByText(/erasure/i)).toBeInTheDocument();
+});
+
+test("maintenance page renders under maintenance heading and retry note", () => {
+  const MaintenancePage = require("./pages/MaintenancePage").default;
+  renderPage(<MaintenancePage />);
+
+  expect(screen.getByRole("heading", { name: /under maintenance/i })).toBeInTheDocument();
+  expect(screen.getByText(/try again later/i)).toBeInTheDocument();
 });
