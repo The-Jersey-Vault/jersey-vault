@@ -1,4 +1,5 @@
-import React, { lazy, Suspense } from "react";
+import React, { lazy, Suspense, useState, useEffect, useCallback } from "react";
+import { supabase } from "./supabase";
 import { useAdminOrderNotifications } from "./hooks/useAdminOrderNotifications";
 import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
 import ReactGA from "react-ga4";
@@ -401,11 +402,127 @@ function AppContent() {
   );
 }
 
+const API_BASE = process.env.REACT_APP_API_URL || (typeof window !== "undefined" && window.location.hostname === "localhost" ? "http://localhost:5000" : "");
+
 function App() {
-  if (process.env.REACT_APP_MAINTENANCE_MODE === "true") {
+  const [maintenanceLoading, setMaintenanceLoading] = useState(true);
+  const [maintenanceEnabled, setMaintenanceEnabled] = useState(true);
+  const [session, setSession] = useState(null);
+  const [isAdminVerified, setIsAdminVerified] = useState(false);
+
+  const verifyAdminSession = useCallback(async (activeSession) => {
+    if (!activeSession?.access_token) {
+      setIsAdminVerified(false);
+      return;
+    }
+    try {
+      const res = await fetch(`${API_BASE}/api/maintenance/admin-check`, {
+        headers: { Authorization: `Bearer ${activeSession.access_token}` },
+      });
+      setIsAdminVerified(res.ok);
+    } catch {
+      setIsAdminVerified(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    let mounted = true;
+
+    async function init() {
+      try {
+        const res = await fetch(`${API_BASE}/api/maintenance`);
+        if (res.ok) {
+          const data = await res.json();
+          if (mounted) setMaintenanceEnabled(Boolean(data?.enabled));
+        } else if (mounted) {
+          setMaintenanceEnabled(true);
+        }
+      } catch {
+        if (mounted) setMaintenanceEnabled(true);
+      }
+
+      try {
+        const { data: { session: currentSession } } = await supabase.auth.getSession();
+        if (mounted) {
+          setSession(currentSession || null);
+          await verifyAdminSession(currentSession);
+        }
+      } catch {
+        if (mounted) {
+          setSession(null);
+          setIsAdminVerified(false);
+        }
+      } finally {
+        if (mounted) setMaintenanceLoading(false);
+      }
+    }
+
+    init();
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      if (!mounted) return;
+      setSession(nextSession || null);
+      verifyAdminSession(nextSession);
+    });
+
+    return () => {
+      mounted = false;
+      subscription?.unsubscribe();
+    };
+  }, [verifyAdminSession]);
+
+  const handleToggleMaintenance = async (nextEnabled) => {
+    if (!session?.access_token) {
+      throw new Error("Admin session required.");
+    }
+    const res = await fetch(`${API_BASE}/api/maintenance`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${session.access_token}`,
+      },
+      body: JSON.stringify({ enabled: nextEnabled }),
+    });
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}));
+      throw new Error(errData.message || "Failed to update maintenance mode.");
+    }
+    const data = await res.json();
+    setMaintenanceEnabled(Boolean(data.enabled));
+  };
+
+  if (maintenanceLoading) {
+    return (
+      <div
+        role="status"
+        aria-live="polite"
+        style={{
+          minHeight: "100vh",
+          background: "#0a0a0a",
+          color: "#b8b8b8",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          fontFamily: "'Barlow Condensed', sans-serif",
+          letterSpacing: "2px",
+          textTransform: "uppercase",
+        }}
+      >
+        Loading...
+      </div>
+    );
+  }
+
+  if (maintenanceEnabled) {
     return (
       <Router>
-        <MaintenancePage />
+        <MaintenancePage
+          maintenanceEnabled={maintenanceEnabled}
+          session={session}
+          isAdminVerified={isAdminVerified}
+          onToggleMaintenance={handleToggleMaintenance}
+          onSignOut={() => supabase.auth.signOut()}
+        />
       </Router>
     );
   }

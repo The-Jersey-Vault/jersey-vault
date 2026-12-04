@@ -63,10 +63,33 @@ test("privacy policy page renders account deletion and erasure rights", () => {
   expect(screen.getByText(/erasure/i)).toBeInTheDocument();
 });
 
-test("maintenance page renders under maintenance heading and retry note", () => {
+test("maintenance page renders under maintenance heading, admin sign in, and role-gated toggle", () => {
+  const { fireEvent } = require("@testing-library/react");
   const MaintenancePage = require("./pages/MaintenancePage").default;
-  renderPage(<MaintenancePage />);
 
+  // 1. Logged-out visitor sees Admin sign in button
+  const { rerender } = renderPage(<MaintenancePage maintenanceEnabled={true} />);
   expect(screen.getByRole("heading", { name: /under maintenance/i })).toBeInTheDocument();
   expect(screen.getByText(/try again later/i)).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: /admin sign in/i })).toBeInTheDocument();
+
+  // 2. Unauthorized customer session cannot access toggle
+  rerender(
+    <HelmetProvider>
+      <MaintenancePage maintenanceEnabled={true} session={{ user: { email: "customer@example.com" } }} isAdminVerified={false} />
+    </HelmetProvider>
+  );
+  expect(screen.getByText(/not authorized as an admin/i)).toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: /turn maintenance off/i })).not.toBeInTheDocument();
+
+  // 3. Authorized admin sees toggle and can turn maintenance off
+  const onToggle = jest.fn();
+  rerender(
+    <HelmetProvider>
+      <MaintenancePage maintenanceEnabled={true} session={{ user: { email: "admin@example.com" } }} isAdminVerified={true} onToggleMaintenance={onToggle} />
+    </HelmetProvider>
+  );
+  const toggleBtn = screen.getByRole("button", { name: /turn maintenance off/i });
+  fireEvent.click(toggleBtn);
+  expect(onToggle).toHaveBeenCalledWith(false);
 });

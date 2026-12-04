@@ -1,8 +1,59 @@
-import React from "react";
+import React, { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import BrandLogo from "../components/BrandLogo";
+import { supabase } from "../supabase";
 
-export default function MaintenancePage() {
+export default function MaintenancePage({
+  maintenanceEnabled = true,
+  session = null,
+  isAdminVerified = false,
+  onToggleMaintenance,
+  onSignOut,
+}) {
+  const [authBusy, setAuthBusy] = useState(false);
+  const [toggleBusy, setToggleBusy] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
+
+  const handleAdminSignIn = async () => {
+    setErrorMsg("");
+    setAuthBusy(true);
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: window.location.href },
+      });
+      if (error) {
+        setErrorMsg(error.message || "Google sign-in failed.");
+      }
+    } catch (err) {
+      setErrorMsg(err?.message || "Google sign-in failed.");
+    } finally {
+      setAuthBusy(false);
+    }
+  };
+
+  const handleToggle = async () => {
+    if (!onToggleMaintenance) return;
+    setErrorMsg("");
+    setToggleBusy(true);
+    try {
+      await onToggleMaintenance(!maintenanceEnabled);
+    } catch (err) {
+      setErrorMsg(err?.message || "Failed to update maintenance mode.");
+    } finally {
+      setToggleBusy(false);
+    }
+  };
+
+  const handleSignOut = async () => {
+    setErrorMsg("");
+    if (onSignOut) {
+      await onSignOut();
+    } else {
+      await supabase.auth.signOut();
+    }
+  };
+
   return (
     <>
       <Helmet>
@@ -78,18 +129,165 @@ export default function MaintenancePage() {
               fontSize: "16px",
               lineHeight: 1.6,
               color: "#b8b8b8",
-              marginBottom: "24px",
+              marginBottom: "28px",
             }}
           >
             We&apos;re making a few improvements behind the scenes. Please try again later — we&apos;ll be back online shortly.
           </p>
+
+          {errorMsg && (
+            <div
+              role="alert"
+              style={{
+                fontFamily: "'Barlow', sans-serif",
+                fontSize: "14px",
+                color: "#ff6b6b",
+                background: "rgba(255, 68, 68, 0.1)",
+                border: "1px solid rgba(255, 68, 68, 0.3)",
+                borderRadius: "8px",
+                padding: "10px 14px",
+                marginBottom: "18px",
+              }}
+            >
+              {errorMsg}
+            </div>
+          )}
+
+          {isAdminVerified ? (
+            <div
+              style={{
+                borderTop: "1px solid rgba(255,255,255,0.1)",
+                paddingTop: "20px",
+                marginTop: "8px",
+              }}
+            >
+              <p
+                style={{
+                  fontFamily: "'Barlow', sans-serif",
+                  fontSize: "14px",
+                  color: "#39ff14",
+                  marginBottom: "14px",
+                }}
+              >
+                Admin verified. Maintenance mode is currently{" "}
+                <strong>{maintenanceEnabled ? "ON" : "OFF"}</strong>.
+              </p>
+              <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap" }}>
+                <button
+                  type="button"
+                  onClick={handleToggle}
+                  disabled={toggleBusy}
+                  style={{
+                    background: maintenanceEnabled ? "#39ff14" : "#ff4444",
+                    color: "#000000",
+                    border: "none",
+                    borderRadius: "6px",
+                    padding: "10px 20px",
+                    fontFamily: "'Barlow Condensed', sans-serif",
+                    fontSize: "15px",
+                    fontWeight: 800,
+                    letterSpacing: "1.5px",
+                    textTransform: "uppercase",
+                    cursor: toggleBusy ? "wait" : "pointer",
+                  }}
+                >
+                  {toggleBusy
+                    ? "Updating..."
+                    : maintenanceEnabled
+                    ? "Turn Maintenance OFF"
+                    : "Turn Maintenance ON"}
+                </button>
+                <button
+                  type="button"
+                  onClick={handleSignOut}
+                  style={{
+                    background: "transparent",
+                    color: "#cccccc",
+                    border: "1px solid #444444",
+                    borderRadius: "6px",
+                    padding: "10px 16px",
+                    fontFamily: "'Barlow Condensed', sans-serif",
+                    fontSize: "14px",
+                    fontWeight: 700,
+                    letterSpacing: "1px",
+                    textTransform: "uppercase",
+                    cursor: "pointer",
+                  }}
+                >
+                  Sign out
+                </button>
+              </div>
+            </div>
+          ) : session ? (
+            <div
+              style={{
+                borderTop: "1px solid rgba(255,255,255,0.1)",
+                paddingTop: "20px",
+                marginTop: "8px",
+              }}
+            >
+              <p
+                style={{
+                  fontFamily: "'Barlow', sans-serif",
+                  fontSize: "14px",
+                  color: "#ff9f43",
+                  marginBottom: "12px",
+                }}
+              >
+                Signed-in account is not authorized as an admin.
+              </p>
+              <button
+                type="button"
+                onClick={handleSignOut}
+                style={{
+                  background: "transparent",
+                  color: "#cccccc",
+                  border: "1px solid #444444",
+                  borderRadius: "6px",
+                  padding: "8px 16px",
+                  fontFamily: "'Barlow Condensed', sans-serif",
+                  fontSize: "14px",
+                  fontWeight: 700,
+                  letterSpacing: "1px",
+                  textTransform: "uppercase",
+                  cursor: "pointer",
+                }}
+              >
+                Sign out
+              </button>
+            </div>
+          ) : (
+            <div style={{ marginBottom: "16px" }}>
+              <button
+                type="button"
+                onClick={handleAdminSignIn}
+                disabled={authBusy}
+                style={{
+                  background: "transparent",
+                  color: "#ffffff",
+                  border: "1px solid rgba(255, 255, 255, 0.25)",
+                  borderRadius: "6px",
+                  padding: "10px 18px",
+                  fontFamily: "'Barlow Condensed', sans-serif",
+                  fontSize: "14px",
+                  fontWeight: 700,
+                  letterSpacing: "1.5px",
+                  textTransform: "uppercase",
+                  cursor: authBusy ? "wait" : "pointer",
+                }}
+              >
+                {authBusy ? "Connecting..." : "Admin sign in"}
+              </button>
+            </div>
+          )}
 
           <p
             style={{
               fontFamily: "'Barlow', sans-serif",
               fontSize: "13px",
               color: "#777777",
-              margin: 0,
+              marginTop: "20px",
+              marginBottom: 0,
             }}
           >
             The Jersey Vault &bull; Authentic Football Jerseys
