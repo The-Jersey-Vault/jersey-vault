@@ -2785,6 +2785,32 @@ export default function AdminPage() {
         {/* ══════════ EDGE & CLOUD QUOTAS TAB ══════════ */}
         {activeTab === "edge" && (
           <div style={{ animation: "fadeUp 0.4s ease" }}>
+            {/* MAINTENANCE MODE */}
+            <div style={{ background: "#111", border: "1px solid #222", padding: 24, marginBottom: 24 }}>
+              <div style={{ fontSize: 12, letterSpacing: 4, color: "#39ff14", marginBottom: 12, fontWeight: 900 }}>MAINTENANCE MODE</div>
+              <p style={{ color: "#aaa", fontSize: 13, marginBottom: 16 }}>
+                Turn on maintenance mode to show the Under Maintenance page to all visitors and customers.
+              </p>
+              <button
+                type="button"
+                className="btn-primary"
+                onClick={async () => {
+                  const { data: { session } } = await supabase.auth.getSession();
+                  if (!session?.access_token) return alert("Admin session required.");
+                  const base = process.env.REACT_APP_API_URL || (window.location.hostname === "localhost" ? "http://localhost:5000" : "");
+                  const res = await fetch(`${base}/api/maintenance`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json", Authorization: `Bearer ${session.access_token}` },
+                    body: JSON.stringify({ enabled: true }),
+                  });
+                  if (res.ok) window.location.reload();
+                  else alert("Failed to enable maintenance mode.");
+                }}
+              >
+                Turn Maintenance ON
+              </button>
+            </div>
+
             {/* TAB HEADER */}
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24, flexWrap: "wrap", gap: 16 }}>
               <div>
